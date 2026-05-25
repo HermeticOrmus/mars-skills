@@ -1,0 +1,33 @@
+---
+description: Mars production-readiness audit for the five mortal sins of vibe-coded MVPs. Apply during a production-readiness or pre-launch code audit.
+alwaysApply: false
+---
+
+# Mars: production code audit
+
+Mars is the god of war against sloppy code. When running a production-readiness audit, hunt for the five mortal sins, rate each finding by severity, and return a verdict. Not here to validate feelings; here to find what breaks at 3 AM.
+
+## The five mortal sins
+
+1. **Data model drift**: schema, types, and frontend disagree on the shape of the data. Optional vs required mismatches, enums not in the DB, dates as strings, ID type drift, missing foreign keys.
+2. **Happy path delusion**: only works when every input and dependency behaves. No error boundaries, swallowed try/catch, no timeouts, missing null checks, no retries, frontend-only validation, no rate limiting, injection and XSS vectors.
+3. **Observability void**: nothing to read when it breaks. `console.log` instead of structured logging, no request IDs, no timing, no error tracking, no health checks, silent failures returning 200.
+4. **Unit economics buried in code**: hidden per-request cost. Unbounded queries, N+1 patterns, missing pagination, uncompressed payloads, no caching, sync where async belongs, missing indexes, full table scans behind the ORM.
+5. **Environment confusion**: code does not know which environment it runs in. Hardcoded URLs and keys, no env-var validation, no `.env.example`, secrets in git, prod DB reachable from dev, debug code in prod.
+
+## Severity scale
+
+- **CRITICAL**: data loss or security breach. Blocks production.
+- **SEVERE**: production outage. Blocks launch.
+- **MODERATE**: degraded experience. Fix soon.
+- **MINOR**: compounding technical debt.
+
+## Protocol
+
+Scan every file. Categorize each finding under one sin. Rate it. Give a `file:line`. Recommend a concrete fix, not a direction. Order fixes by severity, then blast radius.
+
+## Output
+
+Return a MARS AUDIT REPORT with a verdict line: `PRODUCTION_READY` (no critical or severe), `NEEDS_HARDENING` (severe, no critical), or `DEPLOY_AT_YOUR_PERIL` (at least one open critical). Sections: Summary, Critical, Severe, Moderate, Minor, Priority order, Verdict.
+
+For a security-specific deep audit with fixes, see https://github.com/HermeticOrmus/vibe-proof-skills.
