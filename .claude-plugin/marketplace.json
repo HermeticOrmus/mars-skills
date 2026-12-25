@@ -1,0 +1,15 @@
+{
+  "name": "mars-skills",
+  "description": "One plugin: the mars skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "mars",
+      "source": "./",
+      "description": "Production-readiness audit for the five mortal sins of vibe-coded MVPs: data model drift, happy path delusion, observability void, unit economics buried in code, environment confusion. Rates findings by severity and returns a verdict."
+    }
+  ]
+}

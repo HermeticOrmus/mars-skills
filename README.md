@@ -19,6 +19,8 @@
 
 Mars is the god of war against sloppy code. It is a single audit protocol you point at a codebase to find the production sins before real users do.
 
+Install it with one line: see [Install](#install).
+
 ## The problem
 
 Vibe-coded MVPs pass the demo and die in production. The code works on one machine, with one happy input, in one environment, and then the first real user sends an empty list, the database returns null, the API times out, and nobody can tell why because there are no logs.
@@ -86,6 +88,42 @@ Mars returns a single markdown report. The verdict line is the load-bearing outp
 
 ## Install
 
+### As a Claude Code plugin, in one line
+
+This repository is a plugin marketplace with one plugin, `mars`, which carries the skill under [`skills/mars/`](skills/mars/).
+
+```bash
+claude plugin install mars --marketplace HermeticOrmus/mars-skills
+```
+
+The line adds the marketplace and installs the plugin. `claude plugin details mars` then lists `Skills (1)  mars`, and the skill is named `mars:mars`.
+
+If your Claude Code does not know `--marketplace` (`claude plugin validate` names 2.1.275 as the first version that does), use two lines:
+
+```bash
+claude plugin marketplace add HermeticOrmus/mars-skills
+claude plugin install mars@mars-skills
+```
+
+### With the skills CLI, in one line
+
+The [`skills`](https://skills.sh/docs) CLI copies the skill into `~/.claude/skills/mars`:
+
+```bash
+npx skills add HermeticOrmus/mars-skills --skill mars --agent claude-code --global --yes
+```
+
+To see what the repository offers before you install, run `npx skills add HermeticOrmus/mars-skills --list`.
+
+### By hand
+
+The fallback when you want neither tool: clone the repository and copy the skill folder.
+
+```bash
+git clone https://github.com/HermeticOrmus/mars-skills
+mkdir -p ~/.claude/skills && cp -r mars-skills/skills/mars ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically, and a Mars audit becomes available on request.
@@ -93,10 +131,6 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/mars-skills/main/CLAUDE.md
 ```
-
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/mars/`](skills/mars/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
 
 ### In Cursor
 
